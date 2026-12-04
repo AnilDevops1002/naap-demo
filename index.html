@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Naap App Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one phone-width column, role switch on top, tape-measure rule as the signature */
+:root{--bg:#eef0f7;--card:#fff;--fg:#1b1e3a;--muted:#5b5f7d;--line:#d5d8e8;--accent:#3a2fa8;--on:#fff;--tape:#f2c230;--ink:#1b1e3a;--ok:#17704a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111326;--card:#1b1e38;--fg:#eceefb;--muted:#a6aac9;--line:#33375a;--accent:#a49bff;--on:#14122e;--ok:#6fd3a6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111326;--card:#1b1e38;--fg:#eceefb;--muted:#a6aac9;--line:#33375a;--accent:#a49bff;--on:#14122e;--ok:#6fd3a6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "DM Sans",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px}
+main{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:30px;font-weight:800}h2{font-size:21px}h3{font-size:16px}
+p{margin:0}.muted{color:var(--muted);font-size:13px}
+.tape{height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 8px) bottom/100% 6px no-repeat,var(--tape)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+button{font:inherit;font-weight:700;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 13px;cursor:pointer}
+button.primary,button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.service{text-align:left;display:flex;justify-content:space-between;gap:10px;font-weight:500}
+label{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:13px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}
+.pill{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:1px 9px;color:var(--accent)}
+.pill.ok{color:var(--ok)}
+.steps{list-style:none;margin:0;padding:0}.steps li{padding:3px 0 3px 24px;position:relative;color:var(--muted)}
+.steps li::before{content:"";position:absolute;left:3px;top:9px;width:11px;height:11px;border-radius:50%;border:2px solid var(--line)}
+.steps li.done{color:var(--fg);font-weight:700}.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+.group{text-align:left;display:flex;flex-direction:column;gap:2px}.group span{font-weight:400;font-size:12px;color:var(--muted)}
+.thumb{max-height:120px;border-radius:8px;align-self:flex-start}
+#toast{position:fixed;left:0;right:0;bottom:0;text-align:center;background:var(--fg);color:var(--bg);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px));font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <header class="stack">
+    <h1>Naap</h1>
+    <p class="muted">Order stitching, carpentry and home-made work directly from local shops and individuals. Demo with made-up people and prices; identity checks are simulated, nothing is sent or charged, and it resets on reload.</p>
+    <div class="tape" aria-hidden="true"></div>
+    <div class="seg" id="roles"></div>
+  </header>
+  <div id="view" class="stack"></div>
+  <section class="card">
+    <h3>About this demo</h3>
+    <p>Naap is an idea for an app that connects customers directly with tailors, carpenters, home cooks, mehendi artists, tutors and others who work for extra income.</p>
+    <p><b>How to try it:</b> verify with the sample number, post a request as Customer, send a quote as Maker, then accept it as Customer.</p>
+    <p><b>Not real yet:</b> SMS, identity checks, payments and the people listed. Please don't enter real personal details.</p>
+    <h3>Tell us what you think</h3>
+    <p>1. Would you use it to order work, or to get work?<br>2. Which service do you need most?<br>3. What would stop you from trusting it?<br>4. Your city or area?</p>
+    <p class="muted">Answer in a comment or message to the person who shared this with you.</p>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+// Each group: services, second order step, detail label, hint, visit choices, sample budget
+const SHOP=["I will visit the shop","Pick up from my home"],HOME=["Deliver to my home","I will collect it"];
+const GROUPS={
+ blouse:{name:"Blouse and maggam work",s:["Plain blouse stitching","Designer blouse","Maggam or aari work","Embroidery","Saree fall and pico","Blouse alteration"],step:"Measurements taken",size:"Measurements",hint:"Cloth, neck and back design",v:SHOP,b:800},
+ dress:{name:"Dress stitching",s:{Women:["Salwar suit","Lehenga","Dress design","Alteration"],Men:["Shirt","Trousers","Kurta pyjama","Sherwani","Suit or blazer","Alteration"],Girls:["Frock","Lehenga choli","School uniform","Party dress"],Boys:["Shirt and pant","Kurta pyjama","School uniform","Party suit"]},step:"Measurements taken",size:"Measurements or age",hint:"Cloth, style and fit",v:SHOP,b:900},
+ wood:{name:"Carpentry",s:["Furniture making","Furniture repair","Doors and windows","Modular kitchen","Wardrobe"],step:"Site visit done",size:"Size (length × height × depth)",hint:"Wood type, style, where it goes",v:["Carpenter visits my home","I will visit the workshop"],b:5000},
+ food:{name:"Home food",s:["Daily tiffin","Pickles and papad","Snacks and sweets","Cakes and baking","Function catering"],step:"Menu confirmed",size:"Quantity or number of people",hint:"Items, taste, any allergies",v:HOME,b:600},
+ beauty:{name:"Mehendi and beauty",s:["Mehendi","Bridal makeup","Facial and threading","Hair styling"],step:"Time confirmed",size:"Number of people",hint:"Occasion and style",v:["Come to my home","I will visit"],b:1000},
+ craft:{name:"Handmade crafts and gifts",s:["Handmade jewellery","Candles and soaps","Rakhi and festive decor","Return gifts"],step:"Design confirmed",size:"Quantity",hint:"Occasion, colours, design",v:HOME,b:700},
+ class:{name:"Tuition and classes",s:["School tuition","Spoken English","Drawing","Music","Yoga and fitness","Tailoring class"],step:"First class fixed",size:"Student age or level",hint:"Subject, days and timing",v:["Teacher comes home","Student goes to teacher","Online"],b:1500},
+ care:{name:"Child and pet care",s:["Daycare or creche","Pet sitting","Pet grooming"],step:"Meeting done",size:"Age and number",hint:"Days, hours and special needs",v:["At my home","At the carer's home"],b:2000}};
+const mk=(name,type,groups,rating,km,from,days)=>({name,type,groups,rating,km,from,days});
+const MERCHANTS=[
+ mk("Lakshmi Tailors","Shop",["blouse","dress"],4.8,1.2,450,5),
+ mk("Padma Maggam Works","Works from home",["blouse"],4.9,0.8,700,8),
+ mk("Imran Gents Tailor","Shop",["dress"],4.6,2.0,500,6),
+ mk("Ravi Wood Works","Shop",["wood"],4.7,2.8,2500,12),
+ mk("Suresh (weekend carpenter)","Individual",["wood"],4.5,1.5,800,7),
+ mk("Anitha Home Foods","Works from home",["food"],4.8,0.6,150,2),
+ mk("Farah Mehendi","Individual",["beauty"],4.9,2.2,500,1),
+ mk("Divya Handmade","Works from home",["craft"],4.6,3.0,200,5),
+ mk("Priya (evening tuition)","Individual",["class"],4.7,1.1,1000,3),
+ mk("Sunita Daycare","Works from home",["care"],4.8,1.9,1500,2)];
+// Sample contact details, shown to a customer only after booking
+MERCHANTS.forEach((m,i)=>{m.phone="90000 000"+String(i+1).padStart(2,"0");m.address="Sample address "+(i+1)+", Main Road"});
+let user=null,otp=null,phone="";
+const newOtp=()=>String(Math.floor(100000+Math.random()*900000));
+const contact=n=>{const m=MERCHANTS.find(x=>x.name===n);return m?`<p class="muted">Mobile ${esc(m.phone)} · ${esc(m.address)}</p>`:""};
+const subs=g=>Array.isArray(GROUPS[g].s)?null:Object.keys(GROUPS[g].s);
+const label=o=>GROUPS[o.g].name+(o.sub?" · "+o.sub:"");
+let ME="Lakshmi Tailors";
+let role="Customer",screen="home",group="blouse",sub="Women",draft={},photo="",seq=102;
+let orders=[{id:101,g:"blouse",sub:"",service:"Designer blouse",note:"Princess cut, back design as in my photo. Size 36.",budget:800,date:"2026-12-14",pickup:"I will visit the shop",photo:"",direct:null,quotes:[{m:"Padma Maggam Works",price:950,days:7}],chosen:null,step:0,stars:0}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>"₹"+Number(n).toLocaleString("en-IN");
+const btn=(label,act,arg="",cls="")=>`<button type="button" class="${cls}" data-act="${act}" data-arg="${esc(arg)}">${label}</button>`;
+const steps=o=>["Booked",GROUPS[o.g].step,"Work in progress","Ready","Delivered"];
+let timer;function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,2400)}
+function status(o){if(o.chosen)return `<span class="pill ok">${steps(o)[o.step]}</span>`;if(o.direct)return `<span class="pill">Waiting for ${esc(o.direct)}</span>`;return `<span class="pill">${o.quotes.length} quote${o.quotes.length===1?"":"s"}</span>`}
+function details(o){return `<div class="row between"><h3>#${o.id} ${esc(o.service)}</h3>${status(o)}</div><p class="muted">${esc(label(o))} · budget ${rs(o.budget)} · needed by ${esc(o.date)} · ${esc(o.pickup)}</p><p>${esc(o.note)}</p>${o.photo?`<img class="thumb" src="${o.photo}" alt="Reference photo">`:""}`}
+const track=o=>`<ul class="steps">${steps(o).map((s,i)=>`<li class="${i<=o.step?"done":""}">${s}</li>`).join("")}</ul>`;
+
+function login(){return `<h2>Verify your mobile</h2><p class="muted">Demo only. No SMS is sent, so use the sample number. The code appears on this screen.</p>
+${otp?`<form id="code" class="card"><p>Demo code for ${esc(phone)}: <b>${otp}</b></p><label for="otp">Enter the 6-digit code<input id="otp" inputmode="numeric" maxlength="6" required></label><button class="primary">Verify and continue</button>${btn("Change number","resetotp")}</form>`
+:`<form id="login" class="card"><label for="mob">Mobile number<input id="mob" inputmode="numeric" maxlength="10" required value="9000000000"></label><button class="primary">Send OTP</button></form>`}`}
+function home(){return `<h2>What do you need?</h2><div class="two">${Object.entries(GROUPS).map(([k,g])=>{const n=MERCHANTS.filter(m=>!m.blocked&&m.groups.includes(k)).length;return btn(`${g.name}<span>${n} maker${n===1?"":"s"}</span>`,"group",k,"group")}).join("")}</div>
+${btn("My orders ("+orders.length+")","go","orders","primary")}`}
+function list(){const g=GROUPS[group],t=subs(group);return `${btn("‹ All groups","go","home")}<h2>${g.name}</h2>${t?`<div class="row">${t.map(c=>`<button type="button" data-act="sub" data-arg="${c}" aria-pressed="${c===sub}">${c}</button>`).join("")}</div>`:""}
+<div class="stack">${(t?g.s[sub]:g.s).map(s=>btn(`<span>${s}</span><span aria-hidden="true">›</span>`,"service",s,"service")).join("")}</div>`}
+function choose(){return `${btn("‹ Back","go","list")}<h2>${esc(draft.service)}</h2>
+<div class="card"><h3>Ask for quotes</h3><p class="muted">Describe the work once. Makers reply with their price and time.</p>${btn("Post my request","form","","primary")}</div>
+<h3>Or book someone directly</h3>${MERCHANTS.filter(m=>!m.blocked&&m.groups.includes(group)).map(m=>`<div class="card"><div class="row between"><h3>${esc(m.name)}</h3><span class="pill ok">${m.rating?"★ "+m.rating:"New"}</span></div><p><span class="pill ok">ID verified (demo)</span></p><p class="muted">${m.type} · ${m.km} km away · from ${rs(m.from)} · about ${m.days} day${m.days===1?"":"s"}</p>${btn("Book "+esc(m.name),"form",m.name)}</div>`).join("")}`}
+function form(){const g=GROUPS[group];return `${btn("‹ Back","go","choose")}<h2>${draft.direct?"Book "+esc(draft.direct):"Post your request"}</h2>
+<form id="f" class="card"><p class="muted">${g.name}${subs(group)?" · "+sub:""} · ${esc(draft.service)}</p>
+<label for="note">Describe what you need<textarea id="note" rows="3" required placeholder="${g.hint}"></textarea></label>
+<label for="size">${g.size}<input id="size"></label>
+<label for="pic">Reference photo (optional)<input id="pic" type="file" accept="image/*"></label>
+<div class="two"><label for="budget">Budget (₹)<input id="budget" type="number" min="50" required value="${g.b}"></label>
+<label for="date">Needed by<input id="date" type="date" min="2026-12-05" required value="2026-12-20"></label></div>
+<label for="pickup">Delivery or visit<select id="pickup">${g.v.map(x=>`<option>${x}</option>`).join("")}</select></label>
+<button class="primary">${draft.direct?"Send booking":"Post request"}</button></form>`}
+function myOrders(){return `${btn("‹ Back","go","home")}<h2>My orders</h2>${orders.slice().reverse().map(o=>{let x="";
+if(o.chosen){x=`<p><b>${esc(o.chosen.m)}</b> · ${rs(o.chosen.price)} · pay on delivery</p>${contact(o.chosen.m)}${track(o)}`;
+ if(o.step===4)x+=o.stars?`<p>Your rating: ${"★".repeat(o.stars)}</p>`:`<p>Rate the work</p><div class="row">${[1,2,3,4,5].map(n=>btn(n+" ★","rate",o.id+":"+n)).join("")}</div>`;
+ else x+=`<p class="muted">Switch to Maker to move this order forward.</p>`}
+else if(o.quotes.length)x=o.quotes.map((q,i)=>`<div class="row between"><span><b>${esc(q.m)}</b><br>${rs(q.price)} · ${q.days} days</span>${btn("Accept","accept",o.id+":"+i,"primary")}</div>`).join("");
+else x=`<p class="muted">Switch to Maker to ${o.direct?"accept this booking":"send a quote"}.</p>`;
+return `<div class="card">${details(o)}${x}</div>`}).join("")}`}
+function maker(){const m=MERCHANTS.find(x=>x.name===ME),keys=Object.keys(GROUPS);
+const mine=orders.filter(o=>o.chosen?o.chosen.m===ME:o.direct?o.direct===ME:m.groups.includes(o.g));
+const who=keys.map(k=>{const l=MERCHANTS.filter(x=>x.groups[0]===k);return l.length?`<optgroup label="${GROUPS[k].name}">${l.map(x=>`<option value="${esc(x.name)}" ${x.name===ME?"selected":""}>${esc(x.name)}</option>`).join("")}</optgroup>`:""}).join("");
+return `<h2>Maker view</h2><label for="who">Signed in as (demo)<select id="who">${who}</select></label><p class="muted">${m.type}. You see requests for ${m.groups.map(k=>GROUPS[k].name).join(" and ")}.</p>${mine.length?mine.slice().reverse().map(o=>{let x="";
+if(o.chosen)x=track(o)+(o.step<4?btn("Mark: "+steps(o)[o.step+1],"next",o.id,"primary"):"");
+else if(o.direct)x=btn("Accept booking","take",o.id,"primary");
+else if(o.quotes.some(q=>q.m===ME))x=`<p class="muted">Quote sent. Waiting for the customer.</p>`;
+else x=`<div class="two"><label for="p${o.id}">Your price (₹)<input id="p${o.id}" type="number" min="50" value="${o.budget}"></label><label for="d${o.id}">Days<input id="d${o.id}" type="number" min="1" value="${m.days}"></label></div>${btn("Send quote","quote",o.id,"primary")}`;
+return `<div class="card">${details(o)}${x}</div>`}).join(""):`<div class="card">No requests in your group yet. Post one from the Customer view.</div>`}
+<h3>Earn extra income: add your work</h3><form id="join" class="card">
+<p class="muted">Mobile ${esc(user)} is verified by OTP. Use made-up details. Never type a real Aadhaar number into this demo.</p>
+<label for="jname">Your name or business name<input id="jname" required maxlength="40"></label>
+<label for="jaddr">Work address<textarea id="jaddr" rows="2" required maxlength="120">Sample house 12, Temple Street</textarea></label>
+<label for="jtype">How do you work?<select id="jtype"><option>Individual</option><option>Works from home</option><option>Shop</option></select></label>
+<label for="jgroup">Work group<select id="jgroup">${keys.map(k=>`<option value="${k}">${GROUPS[k].name}</option>`).join("")}</select></label>
+<label for="jid">Simulated Aadhaar check result<select id="jid"><option value="ok">Passes</option><option value="fail">Fails</option></select></label>
+<label class="row" style="flex-direction:row;flex-wrap:nowrap"><input id="jok" type="checkbox" required style="width:auto">I agree to an identity check, and to share my mobile and address with customers who book me.</label>
+<button class="primary">Verify and register</button></form>`}
+function admin(){return `<h2>Admin</h2><h3>Orders by group</h3><div class="card">${Object.entries(GROUPS).map(([k,g])=>`<div class="row between"><span>${g.name}</span><b>${orders.filter(o=>o.g===k).length}</b></div>`).join("")}</div><h3>Verified automatically</h3><p class="muted">No manual approval. Block a maker if customers complain.</p>${MERCHANTS.map(m=>`<div class="card"><div class="row between"><h3>${esc(m.name)}</h3>${m.blocked?'<span class="pill">Blocked</span>':btn("Block","block",m.name)}</div><p class="muted">${m.type} · ${GROUPS[m.groups[0]].name}</p></div>`).join("")}`}
+function render(){if(!user){$("roles").innerHTML="";$("view").innerHTML=login();return}$("roles").innerHTML=["Customer","Maker","Admin"].map(r=>`<button type="button" data-act="role" data-arg="${r}" aria-pressed="${r===role}">${r}</button>`).join("");
+$("view").innerHTML=role==="Maker"?maker():role==="Admin"?admin():({home,list,choose,form,orders:myOrders})[screen]()}
+const find=id=>orders.find(o=>o.id===+id);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.arg;
+if(a==="role")role=v;else if(a==="sub")sub=v;else if(a==="group"){group=v;screen="list"}else if(a==="go")screen=v;
+else if(a==="service"){draft={service:v};screen="choose"}
+else if(a==="form"){draft.direct=v||null;photo="";screen="form"}
+else if(a==="accept"){const[id,i]=v.split(":");const o=find(id);o.chosen=o.quotes[i];toast("Order booked")}
+else if(a==="rate"){const[id,n]=v.split(":");find(id).stars=+n;toast("Rating saved")}
+else if(a==="quote"){const p=+$("p"+v).value,d=+$("d"+v).value;if(!(p>0&&d>0))return toast("Enter a price and number of days");find(v).quotes.push({m:ME,price:p,days:d});toast("Quote sent")}
+else if(a==="take"){const o=find(v);o.chosen={m:ME,price:o.budget};toast("Booking accepted")}
+else if(a==="next"){find(v).step++;toast("Order updated")}
+else if(a==="block"){MERCHANTS.find(m=>m.name===v).blocked=true;toast("Maker blocked")}
+else if(a==="resetotp")otp=null;
+render();if(["role","go","group","service","form"].includes(a))scrollTo(0,0)});
+document.addEventListener("change",e=>{if(e.target.id==="who"){ME=e.target.value;render();return}if(e.target.id!=="pic"||!e.target.files[0])return;const r=new FileReader();r.onload=()=>photo=r.result;r.readAsDataURL(e.target.files[0])});
+document.addEventListener("submit",e=>{e.preventDefault();
+const id=e.target.id;
+if(id==="login"){const m=$("mob").value.trim();if(!/^[6-9]\d{9}$/.test(m))return toast("Enter a 10-digit mobile number");phone=m;otp=newOtp();return render()}
+if(id==="code"){if($("otp").value.trim()!==otp)return toast("Wrong code. Try again");user=phone;otp=null;render();return toast("Mobile verified")}
+if(id==="join"){const name=$("jname").value.trim(),address=$("jaddr").value.trim();
+if(!name||!address||MERCHANTS.some(m=>m.name===name))return toast("Enter a new name and an address");
+if($("jid").value==="fail")return toast("Check failed. Not registered");
+const g=$("jgroup").value;MERCHANTS.push(Object.assign(mk(name,$("jtype").value,[g],0,1,GROUPS[g].b,5),{phone:user,address}));ME=name;render();return toast("Verified. You are listed now")}
+const size=$("size").value.trim();
+orders.push({id:seq++,g:group,sub:subs(group)?sub:"",service:draft.service,note:$("note").value+(size?" ("+GROUPS[group].size+": "+size+")":""),budget:+$("budget").value,date:$("date").value,pickup:$("pickup").value,photo,direct:draft.direct,quotes:[],chosen:null,step:0,stars:0});
+screen="orders";render();scrollTo(0,0);toast(draft.direct?"Booking sent":"Request posted")});
+render();
+</script>
+</body>
+</html>
