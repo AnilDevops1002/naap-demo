@@ -2,6 +2,24 @@
 
 A clickable prototype of an app that connects customers with local workers: blouse and maggam work, dress stitching, carpentry, home food, mehendi and beauty, handmade crafts, tuition, and child and pet care. "Naap" is a placeholder name.
 
+## Screenshots
+These screenshots show the demo's customer, maker and admin views. All people and details are fictional.
+
+<table>
+	<tr>
+		<td><img src="Screenshots/demo%20-%201.png" width="420" alt="Naap mobile verification screen"></td>
+		<td><img src="Screenshots/demo%20-%202.png" width="420" alt="Customer home with available service groups"></td>
+	</tr>
+	<tr>
+		<td><img src="Screenshots/demo%20-%203.png" width="420" alt="Maker view with a customer request and quote form"></td>
+		<td><img src="Screenshots/demo%20-%204.png" width="420" alt="Admin overview with order counts and maker list"></td>
+	</tr>
+	<tr>
+		<td><img src="Screenshots/demo%20-%205.png" width="420" alt="Admin maker list continued"></td>
+		<td><img src="Screenshots/demo%20-%206.png" width="420" alt="End of the admin view and demo information"></td>
+	</tr>
+</table>
+
 ## Run it
 Open `index.html` in a browser. There is nothing to install or build. Fonts load from Google Fonts.
 
